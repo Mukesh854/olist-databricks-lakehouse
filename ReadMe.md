@@ -46,15 +46,15 @@ The four stages run as a Databricks Job (bronze → silver → gold → quality\
 
 
 
-\- \*\*Reviews file:\*\* multi-line comments split rows when parsed. I fixed the read options and removed X remaining malformed rows in Silver.
+**Reviews file:** multi-line comments split rows when parsed. I fixed the read options and removed X remaining malformed rows in Silver.
 
-\- \*\*Geolocation:\*\* \~1M raw rows, \~2.5 lakh exact duplicates. Reduced to one row per zip prefix (averaged coordinates) so joins don't multiply rows.
+**Geolocation:** ~1M raw rows, \~2.5 lakh exact duplicates. Reduced to one row per zip prefix (averaged coordinates) so joins don't multiply rows.
 
-\- \*\*Order dates:\*\* nulls are valid lifecycle states (canceled, in transit), so I kept them and added `delivery\_days` and `delay\_days`.
+**Order dates:** nulls are valid lifecycle states (canceled, in transit), so I kept them and added `delivery\_days` and `delay\_days`.
 
-\- \*\*Categories:\*\* the translation table is merged into `dim\_products`; 610 products with no category are labelled UNKNOWN.
+**Categories:** the translation table is merged into `dim\_products`; 610 products with no category are labelled UNKNOWN.
 
-\- \*\*Revenue\*\* is defined as the sum of item `price`.
+**Revenue** is defined as the sum of item `price`.
 
 
 
