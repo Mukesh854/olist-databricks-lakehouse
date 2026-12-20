@@ -1,36 +1,26 @@
-###### **# E-Commerce Lakehouse Pipeline (Databricks, PySpark, Delta Lake, Power BI)**
-
+# E-Commerce Lakehouse Pipeline (Databricks, PySpark, Delta Lake, Power BI)
 
 
 End-to-end data engineering project on the Olist Brazilian e-commerce dataset: raw CSV files go through a Bronze → Silver → Gold medallion pipeline on Databricks and feed a Power BI dashboard.
 
 
 
-\## Architecture
+## Architecture
 
 ```mermaid
-
 flowchart LR
-
-&#x20;   A\[Kaggle CSV files<br/>Unity Catalog Volume] --> B\[Bronze<br/>raw Delta tables]
-
-&#x20;   B --> C\[Silver<br/>cleaned tables]
-
-&#x20;   C --> D\[Gold<br/>star schema]
-
-&#x20;   D --> E\[Power BI dashboard]
-
+    A[Kaggle CSV files] --> B[Bronze: raw Delta tables] --> C[Silver: cleaned tables] --> D[Gold: star schema] --> E[Power BI dashboard]
 ```
 
 
 
-\## Tech stack
+## Tech stack
 
 Databricks (Free Edition, serverless), PySpark, Spark SQL, Delta Lake, Unity Catalog, Databricks Jobs, Power BI
 
 
 
-\## **Pipeline**
+## **Pipeline**
 
 
 
@@ -52,7 +42,7 @@ The four stages run as a Databricks Job (bronze → silver → gold → quality\
 
 
 
-\## **Key decisions**
+## **Key decisions**
 
 
 
@@ -68,7 +58,7 @@ The four stages run as a Databricks Job (bronze → silver → gold → quality\
 
 
 
-\## **Row counts**
+## **Row counts**
 
 
 
@@ -96,49 +86,37 @@ The four stages run as a Databricks Job (bronze → silver → gold → quality\
 
 
 
-\## **Results**
+## **Results**
 
 
 
-\### Dashboard : SALES OVERVIEW
+### Dashboard : SALES OVERVIEW
 
 
 
-!\[Sales Overview Dashboard] (Images/dashboard\_page1.png)
+<img src="Images/dashboard_page1.png" width="700">
+
+
+### Dashboard : Delivery \& Reviews
 
 
 
-\### Dashboard : Delivery \& Reviews
+<img src="Images/dashboard_page2.png" width="700">
 
 
+### Pipeline (Databricks Job)
 
-!\[Delivery and Reviews dashboard] (Images/dashboard\_page2.png)
+<img src="Images/job_graph.png" width="700">
 
+<img src="Images/job_run.png" width="700">
 
-
-\### Pipeline (Databricks Job)
-
-!\[Job graph](Images/job\_graph.png)
-
-!\[Job run](Images/job\_run.png)
-
-
-
-
-
-
-
-
-
-
-
-\## **Dataset**
+## **Dataset**
 
 Olist Brazilian E-Commerce Public Dataset (Kaggle). Data is not included in this repo; download it from Kaggle.
 
 
 
-\## Author
+## Author
 
 Mukesh Patil  
 
