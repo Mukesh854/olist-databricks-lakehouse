@@ -46,7 +46,7 @@ The four stages run as a Databricks Job (bronze → silver → gold → quality\
 
 
 
-**Reviews file:** multi-line comments split rows when parsed. I fixed the read options and removed X remaining malformed rows in Silver.
+**Reviews file:** multi-line comments split rows when parsed. I fixed the read options and removed 4938 malformed rows in Silver.
 
 **Geolocation:** ~1M raw rows, \~2.5 lakh exact duplicates. Reduced to one row per zip prefix (averaged coordinates) so joins don't multiply rows.
 
